@@ -201,6 +201,10 @@ section.show-animate .animate {
     background: #8B3F69;
 }
 
+#about-me-text-content {
+    text-align: center;
+}
+
 .about-me .animate {
     transform: translateX(30%);
 }
@@ -215,7 +219,7 @@ section.show-animate .animate {
     height: calc(60vh);
     width: auto;
     background: transparent;
-}
+}   
 
 @media (max-width: 768px)
 {
@@ -276,14 +280,14 @@ section.show-animate .animate {
     color: #D8D867;
     cursor: default;
     text-shadow: 10px 10px 10px #000000;
-    margin: 10% 10%;
+    margin: 40px 0 50px 0; /* margen superior reducido */
 }
 
 .about-me p {
     color: #ffffff;
     cursor: default;
     text-align: left;
-    margin: 10% 10%;
+    margin: 0 10%; /* elimina margen superior, mantiene laterales */
     font-size: xx-large;
 }
 
