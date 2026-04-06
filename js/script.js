@@ -1,32 +1,141 @@
 let sections = document.querySelectorAll('section');
 let iframes = document.querySelectorAll('iframe');
-const touchscreen = false;
+let touchscreen = false;
 
-window.onscroll = () => {
-    sections.forEach(sec => {
-        let top = window.scrollY;
-        let offset = sec.offsetTop - 150;
-        let height = sec.offsetHeight;
-        if (top >= offset && top < offset + height) {
-            if (sec.classList.contains('home')) {
-                //sec.parentElement.setAttribute('transition-style', 'in:circle:hesitate');
-            }
-            sec.classList.add('show-animate');
-        }
-        else {
-            if (sec.classList.contains('home')) {
-                //sec.parentElement.setAttribute('transition-style', '');
-            }
-            sec.classList.remove('show-animate');
-        }
-    })
+function thumbSrcForGalleryFile(filename) {
+    const stem = filename.replace(/\.(png|jpg|jpeg|webp)$/i, '');
+    return `assets/images/thumbs/${stem}.jpg`;
 }
 
-let menu = document.querySelector("#menu-icon");
-let navlist = document.querySelector(".navlist");
-menu.onclick = () => {
-    menu.classList.toggle('bx-x');
-    navlist.classList.toggle('open');
+const SECTION_BG_SELECTORS = {
+    home: '#home',
+    about: '#about-me',
+    drawings: '#drawings',
+    personal: '#personal-work',
+    reel: '#reel',
+    contact: '#contact',
+};
+
+function applySectionBackgroundsFromFileNames() {
+    function trimQuotes(s) {
+        return String(s || '')
+            .trim()
+            .replace(/^['"]|['"]$/g, '');
+    }
+
+    const root = document.documentElement;
+    let base = trimQuotes(getComputedStyle(root).getPropertyValue('--section-bg-assets-path'));
+    if (!base || base.toLowerCase() === 'none') base = 'assets/images/';
+    if (!base.endsWith('/')) base += '/';
+
+    const ids = ['home', 'about', 'drawings', 'personal', 'reel', 'contact'];
+    const videoExt = /\.(webm|mp4|mov|m4v|avi)$/i;
+
+    Object.keys(SECTION_BG_SELECTORS).forEach(function (id) {
+        var el = document.querySelector(SECTION_BG_SELECTORS[id]);
+        if (el) el.classList.remove('section--has-bg-media');
+    });
+
+    for (let i = 0; i < ids.length; i++) {
+        const id = ids[i];
+        const fileVar = `--section-${id}-bg-file`;
+        const urlVar = `--section-${id}-bg-url`;
+        const sectionEl = document.querySelector(SECTION_BG_SELECTORS[id]);
+        const raw = trimQuotes(getComputedStyle(root).getPropertyValue(fileVar));
+        const file = !raw || raw.toLowerCase() === 'none' ? '' : raw;
+        if (!file) {
+            root.style.setProperty(urlVar, 'none');
+            continue;
+        }
+        if (videoExt.test(file)) {
+            console.warn(
+                '[Paltacat] --section-' + id + '-bg-file: "' + file + '" es vídeo. ' +
+                'CSS no puede usar webm/mp4 como background-image. Usa png, jpg, gif, webp o svg.'
+            );
+            root.style.setProperty(urlVar, 'none');
+            continue;
+        }
+        const full = (base + file).replace(/\/{2,}/g, '/');
+        const pathEncoded = full
+            .split('/')
+            .filter(Boolean)
+            .map((seg) => encodeURIComponent(seg))
+            .join('/');
+        try {
+            const resolved = new URL(pathEncoded, window.location.href).href;
+            root.style.setProperty(urlVar, 'url("' + resolved.replace(/"/g, '\\"') + '")');
+            if (sectionEl) sectionEl.classList.add('section--has-bg-media');
+        } catch (e) {
+            root.style.setProperty(urlVar, 'none');
+            console.warn('[Paltacat] URL de fondo inválida:', pathEncoded, e);
+        }
+    }
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applySectionBackgroundsFromFileNames);
+} else {
+    applySectionBackgroundsFromFileNames();
+}
+
+(function syncHomeVideoReducedMotion() {
+    const el = document.querySelector('.home .home-bg');
+    if (!el || el.tagName !== 'VIDEO') return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const apply = () => {
+        if (mq.matches) {
+            el.pause();
+            try {
+                el.currentTime = 0;
+            } catch (e) { /* ignore */ }
+        } else {
+            el.play().catch(() => { });
+        }
+    };
+    mq.addEventListener('change', apply);
+    apply();
+})();
+
+function syncScrollUI() {
+    const hdr = document.querySelector('header.site-header');
+    if (hdr) {
+        hdr.classList.toggle('header--scrolled', window.scrollY > 32);
+    }
+    sections.forEach(sec => {
+        const top = window.scrollY;
+        const offset = sec.offsetTop - 150;
+        const height = sec.offsetHeight;
+        if (top >= offset && top < offset + height) {
+            sec.classList.add('show-animate');
+        } else {
+            sec.classList.remove('show-animate');
+        }
+    });
+}
+
+window.onscroll = syncScrollUI;
+syncScrollUI();
+
+const menu = document.querySelector('#menu-icon');
+const navlist = document.querySelector('.navlist');
+if (menu && navlist) {
+    menu.addEventListener('click', () => {
+        menu.classList.toggle('bx-x');
+        navlist.classList.toggle('open');
+    });
+    menu.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            menu.classList.toggle('bx-x');
+            navlist.classList.toggle('open');
+        }
+    });
+    navlist.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+            navlist.classList.remove('open');
+            menu.classList.remove('bx-x');
+        });
+    });
 }
 
 const currentPage = 1;
@@ -56,7 +165,10 @@ function displayGallery(pageNumber) {
         a.setAttribute('data-lightbox', 'models');
         a.classList.add('animate');
         const img = document.createElement('img');
-        img.src = `assets/images/${gallery[i]}`;
+        img.src = thumbSrcForGalleryFile(gallery[i]);
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.alt = '';
         a.appendChild(img);
         div.appendChild(a);
         img.onload = () => {
@@ -76,11 +188,10 @@ function displayGallery(pageNumber) {
         pageSelector.appendChild(a);
     }
     document.getElementById('drawings-page-' + pageNumber).classList.add('active');
-    pageSelector.classList.add('animate');
 }
 displayGallery(1);
 
-const personalWork = ['img39.png', 'img57.png', 'img1.jpg', 'img2.jpg', 'img3.jpg', 'img4.jpg', 'img5.jpg', 'img6.jpg', 'img7.png', 'img11.png', 'img14.png', 'img24.png', 'img26.png', 
+const personalWork = ['img60.png', 'img39.png', 'img57.png', 'img1.jpg', 'img2.jpg', 'img3.jpg', 'img4.jpg', 'img5.jpg', 'img6.jpg', 'img7.png', 'img11.png', 'img14.png', 'img24.png', 'img26.png', 
 'img28.png', ];
 function displayPersonalWork(pageNumber) {
     /* Drawings */
@@ -95,7 +206,10 @@ function displayPersonalWork(pageNumber) {
         a.setAttribute('data-lightbox', 'models');
         a.classList.add('animate');
         const img = document.createElement('img');
-        img.src = `assets/images/${personalWork[i]}`;
+        img.src = thumbSrcForGalleryFile(personalWork[i]);
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.alt = '';
         a.appendChild(img);
         div.appendChild(a);
         img.onload = () => {
@@ -115,7 +229,6 @@ function displayPersonalWork(pageNumber) {
         pageSelector.appendChild(a);
     }
     document.getElementById('personal-work-page-' + pageNumber).classList.add('active');
-    pageSelector.classList.add('animate');
 }
 displayPersonalWork(1);
 
@@ -166,6 +279,10 @@ function displayAnimations(pageNumber) {
         pageSelector.appendChild(a);
     }
     document.getElementById('animations-page-' + pageNumber).classList.add('active');
-    pageSelector.classList.add('animate');
 }
 //displayAnimations(1);
+
+(function setFooterYear() {
+    const el = document.getElementById('footer-year');
+    if (el) el.textContent = String(new Date().getFullYear());
+})();

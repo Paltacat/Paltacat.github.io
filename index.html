@@ -3,7 +3,10 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Paltacat</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Paltacat — Ignacia Vidal</title>
+    <meta name="description"
+        content="Portfolio of Ignacia Vidal (Paltacat): digital animation, concept art, character design, and 2D animation.">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
     <link rel="stylesheet" href="css/style.css">
@@ -14,89 +17,139 @@
 </head>
 
 <body>
-    <header>
+    <header class="site-header" id="site-header">
         <a href="#home" class="logo">
-            <img src="assets/images/logo.jpg" class="logo-img">
+            <img src="assets/images/logo.jpg" class="logo-img" width="80" height="80" alt="Paltacat"
+                fetchpriority="high" decoding="async">
         </a>
         <ul class="navlist">
             <li><a href="#home">Home</a></li>
-            <li><a href="#about-me">About Me</a></li>
+            <li><a href="#about-me">About</a></li>
             <li><a href="#drawings">Concept Art</a></li>
             <li><a href="#personal-work">Personal Work</a></li>
-            <li><a href="#reel">Animation Reel</a></li>
+            <li><a href="#reel">Reel</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
-        <div class="bx bx-menu" id="menu-icon"></div> <!-- WIP -->
+        <div class="bx bx-menu" id="menu-icon" aria-label="Open menu" role="button" tabindex="0"></div>
     </header>
 
-    <div transition-style="">
-        <section class="home show-animate" id="home">
-            <img src="./assets/images/gif2.gif" alt="background">
-            <div id="home-text">
-                <h1 class="animate">Welcome to my portfolio!!</h1>
-                <p class="animate">Here you can watch all my works.</p>
+    <main>
+        <div transition-style="">
+            <section class="home show-animate" id="home">
+                <div class="home-scrim" aria-hidden="true"></div>
+                <video class="home-bg" autoplay muted loop playsinline aria-hidden="true" width="1920" height="1080">
+                    <source src="assets/images/gif2.webm" type="video/webm">
+                    <img src="assets/images/gif2.gif" alt="">
+                </video>
+                <div id="home-text">
+                    <p class="home-kicker animate">Digital animation &amp; visual development</p>
+                    <h1 class="animate">Ignacia Vidal</h1>
+                    <p class="animate">Concept art, character design, layout, and 2D / cutout animation — selected work
+                        below.</p>
+                    <nav class="home-actions animate" aria-label="Jump to portfolio sections">
+                        <a href="#home" class="home-action">Home</a>
+                        <a href="#about-me" class="home-action">About</a>
+                        <a href="#drawings" class="home-action">Concept Art</a>
+                        <a href="#personal-work" class="home-action">Personal Work</a>
+                        <a href="#reel" class="home-action">Reel</a>
+                        <a href="#contact" class="home-action">Contact</a>
+                    </nav>
+                </div>
+            </section>
+        </div>
+
+        <section class="about-me show-animate" id="about-me">
+            <div class="about-shell site-container">
+                <div class="about-columns">
+                    <div class="about-copy">
+                        <header class="section-head about-head">
+                            <p class="section-kicker animate">About</p>
+                            <h2 class="section-title animate">Background</h2>
+                            <p class="section-lead animate">Art direction and craft across short films, teasers, and series
+                                development.</p>
+                        </header>
+                        <div class="about-text-block">
+                            <p class="animate" id="about-me-text-content">
+                                I'm Ignacia Vidal, also known as <strong>Paltacat</strong>. I hold a degree in Digital Animation
+                                and have worked on short films and series teasers as art director, layout artist, character
+                                designer, clean-up artist, concept artist, and 2D / cutout animator.
+                                <br><br>
+                                This portfolio is a sample of that work — thank you for visiting.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="about-visual">
+                        <img src="assets/images/about-me.gif" class="animate about-me-media" id="about-me-gif"
+                            width="1500" height="1080" loading="lazy" decoding="async"
+                            alt="Illustration and animation by Ignacia Vidal">
+                    </div>
+                </div>
             </div>
         </section>
-    </div>
 
+        <section class="drawings show-animate" id="drawings">
+            <header class="section-head site-container">
+                <p class="section-kicker animate">Portfolio</p>
+                <h2 class="section-title animate">Concept Art</h2>
+                <p class="section-lead animate">Environment, character, and production concepts — click an image to view
+                    full size.</p>
+            </header>
+            <div class="images" id="drawings-container"></div>
+            <div class="page-selector" id="page-selector-drawings"></div>
+        </section>
 
-    <section class="about-me show-animate" id="about-me">
-        <div class="container-flex text-center">
-            <div class="row align-items-center">
-                <div class="col about-me-text align-self-center">
-                    <h1 class="animate">About Me</h1>
-                    <p class="animate" id="about-me-text-content">
-                        Hello I'm Ignacia Vidal, also know as "Palta Cat", I have a degree in Digital Animation.
-                        I've worked in short films and series teasers as an Art director,
-                        Layout artist, Character designer, Clean up artist, Concept artist, and 2D/Cutout Animator. 
-                        <br><br>
-                        This is my humble portfolio, hope you enjoy it! 🌻
-                    </p>
+        <section class="personal-work show-animate" id="personal-work">
+            <header class="section-head site-container">
+                <p class="section-kicker animate">Personal</p>
+                <h2 class="section-title animate">Personal Work</h2>
+                <p class="section-lead animate">Independent studies, sketches, and experiments outside client projects.</p>
+            </header>
+            <div class="images" id="personal-work-container"></div>
+            <div class="page-selector" id="page-selector-personal-work"></div>
+        </section>
+
+        <section class="reel show-animate" id="reel">
+            <header class="section-head site-container">
+                <p class="section-kicker animate">Motion</p>
+                <h2 class="section-title animate">Animation Reel</h2>
+                <p class="section-lead animate">A curated reel of recent animation and motion work.</p>
+            </header>
+            <div class="vimeo animate">
+                <iframe
+                    src="https://player.vimeo.com/video/1102074040?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    title="Portfolio reel — Ignacia Vidal (2025)" loading="lazy">
+                </iframe>
+            </div>
+        </section>
+
+        <section class="contact show-animate" id="contact">
+            <div class="contact-card">
+                <header class="section-head">
+                    <p class="section-kicker animate">Collaboration</p>
+                    <h2 class="section-title animate">Contact</h2>
+                    <p class="section-lead animate">For commissions, collaborations, or general inquiries, reach out
+                        by email.</p>
+                </header>
+                <div class="animate line">
+                    <a href="mailto:paltacat@gmail.com" class="animate email">paltacat@gmail.com</a>
                 </div>
-                <div class="col">
-                    <img src="assets/images/about-me.gif" class="animate" id="about-me-gif">
+                <div class="social-wrap animate">
+                    <p class="social-label">Social</p>
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/avocado_catt/" class="ri-instagram-fill animate social-icons"
+                            aria-label="Instagram"></a>
+                        <a href="https://twitter.com/AvocadoCatt" class="ri-twitter-x-fill animate social-icons"
+                            aria-label="Twitter / X"></a>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-
-    <section class="drawings show-animate" id="drawings">
-        <h1 class="animate">Concept Art</h1>
-        <div class="images" id="drawings-container"></div>
-        <div class="page-selector" id="page-selector-drawings"></div>
-    </section>
-
-    <section class="personal-work show-animate" id="personal-work">
-        <h1 class="animate">Personal Work</h1>
-        <div class="images" id="personal-work-container"></div>
-        <div class="page-selector" id="page-selector-personal-work"></div>
-    </section>
-
-    <section class="reel show-animate" id="reel">
-        <h1 class="animate">Animation Reel</h1>
-        <div class="vimeo animate">
-            <iframe
-                src="https://player.vimeo.com/video/1102074040?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
-                frameborder="0" allow="autoplay; fullscreen; picture-in-picture"
-                title="Portafolio Ignacia Vidal (2025)">
-            </iframe>
-        </div>
-
-    </section>
-
-    <section class="contact show-animate" id="contact">
-        <h1 class="animate">Contact me!<span class="showRight-animate"></span></h1>
-        <div class="animate line">
-            <a href="mailto:paltacat@gmail.com" class="animate email">paltacat@gmail.com<span
-                    class="animate"></span></a>
-        </div>
-        <div class="social-icons animate">
-            <a href="https://www.instagram.com/avocado_catt/" class="ri-instagram-fill animate social-icons"></a>
-            <a href="https://twitter.com/AvocadoCatt" class="ri-twitter-x-fill animate social-icons"></a>
-        </div>
-
-    </section>
+    <footer class="site-footer">
+        <p>© <span id="footer-year">2026</span> Ignacia Vidal · Paltacat</p>
+    </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
