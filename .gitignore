@@ -1,0 +1,30 @@
+# Claude Code (configuración local)
+.claude/
+
+# Sistema operativo
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.DS_Store
+$RECYCLE.BIN/
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*~
+
+# Python (scripts/generate_thumbs.py)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Logs, temporales y secretos
+*.log
+*.tmp
+.env
+.env.*
