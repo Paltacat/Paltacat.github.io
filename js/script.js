@@ -14,7 +14,7 @@ const SITE = {
         instagram: 'https://www.instagram.com/avocado_catt/',
         twitter: 'https://twitter.com/AvocadoCatt',
         vimeo: 'https://vimeo.com/1186428886',
-        linkedin: '',   // ej: 'https://www.linkedin.com/in/tu-usuario/'
+        linkedin: 'https://cl.linkedin.com/in/ignacia-vidal',
         artstation: '', // ej: 'https://www.artstation.com/tu-usuario'
         cv: '',         // ej: 'assets/CV-Ignacia-Vidal.pdf' (sube el PDF a esa carpeta)
     },
@@ -210,25 +210,71 @@ onScroll();
 })();
 
 /* ---------- Animación de aparición ---------- */
+// Elemento observado -> elementos que se animan cuando aparece
+const revealTargets = new Map();
 const revealObserver =
     'IntersectionObserver' in window
         ? new IntersectionObserver(
             (entries, obs) => {
                 entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        obs.unobserve(entry.target);
-                    }
+                    if (!entry.isIntersecting) return;
+                    (revealTargets.get(entry.target) || []).forEach((el) => el.classList.add('is-visible'));
+                    revealTargets.delete(entry.target);
+                    obs.unobserve(entry.target);
                 });
             },
             { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
         )
         : null;
 
-$$('.reveal').forEach((el) => {
-    if (revealObserver) revealObserver.observe(el);
-    else el.classList.add('is-visible');
+function observeReveal(el) {
+    if (!revealObserver) {
+        el.classList.add('is-visible');
+        return;
+    }
+    // Un título recortado (máscara) no "se ve" para el observador: se observa su contenedor
+    const target = el.classList.contains('reveal--clip') && el.parentElement ? el.parentElement : el;
+    if (!revealTargets.has(target)) revealTargets.set(target, []);
+    revealTargets.get(target).push(el);
+    revealObserver.observe(target);
+}
+
+// data-stagger="up|pop|left": los hijos aparecen uno tras otro
+$$('[data-stagger]').forEach((group) => {
+    const variant = group.dataset.stagger;
+    const base = Number(group.dataset.staggerDelay || 0);
+    Array.from(group.children).forEach((child, i) => {
+        if (child.hasAttribute('data-stagger')) return; // grupo anidado: se anima por su cuenta
+        child.classList.add('reveal');
+        if (variant !== 'up' && !/reveal--/.test(child.className)) child.classList.add(`reveal--${variant}`);
+        child.style.setProperty('--d', `${base + i * 90}ms`);
+    });
 });
+
+$$('.reveal').forEach(observeReveal);
+
+/* ---------- Portada: el texto sube y se desvanece, el video se acerca al hacer scroll ---------- */
+(function heroScroll() {
+    const hero = $('#home');
+    if (!hero) return;
+    let ticking = false;
+    const update = () => {
+        ticking = false;
+        if (reducedMotion.matches) {
+            hero.style.removeProperty('--hero-p');
+            return;
+        }
+        const p = Math.min(Math.max(window.scrollY / (hero.offsetHeight || 1), 0), 1);
+        hero.style.setProperty('--hero-p', p.toFixed(3));
+    };
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(update);
+        }
+    }, { passive: true });
+    update();
+})();
 
 /* ---------- Video del inicio (respeta "reducir movimiento") ---------- */
 (function heroVideo() {
@@ -304,10 +350,14 @@ const gallery = {
         const items = this.items();
         const end = Math.min(this.shown + n, items.length);
         const frag = document.createDocumentFragment();
+        const tiles = [];
         for (let i = this.shown; i < end; i++) {
-            frag.appendChild(this.tile(items[i], i, i - this.shown));
+            const t = this.tile(items[i], i, i - this.shown);
+            tiles.push(t);
+            frag.appendChild(t);
         }
         this.el.appendChild(frag);
+        tiles.forEach(observeReveal); // cada obra aparece al entrar en pantalla
         this.shown = end;
 
         const left = items.length - this.shown;
@@ -317,11 +367,11 @@ const gallery = {
 
     tile(work, index, order) {
         const a = document.createElement('a');
-        a.className = 'tile';
+        a.className = 'tile reveal reveal--tile';
         a.href = largeSrc(work);
         a.dataset.index = String(index);
         a.style.setProperty('--r', (work.w / work.h).toFixed(4));
-        a.style.setProperty('--delay', `${Math.min(order, 11) * 40}ms`);
+        a.style.setProperty('--d', `${(order % 4) * 80}ms`);
         a.setAttribute('aria-label', `Open: ${work.title || categoryLabel(work.cat)}`);
 
         const img = new Image();
