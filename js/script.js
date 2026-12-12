@@ -1,288 +1,485 @@
-let sections = document.querySelectorAll('section');
-let iframes = document.querySelectorAll('iframe');
-let touchscreen = false;
+'use strict';
 
-function thumbSrcForGalleryFile(filename) {
-    const stem = filename.replace(/\.(png|jpg|jpeg|webp)$/i, '');
-    return `assets/images/thumbs/${stem}.jpg`;
-}
+/* =========================================================
+   CONFIGURACIÓN — edita aquí sin tocar el resto del código
+   ========================================================= */
+const SITE = {
+    email: 'paltacat@gmail.com',
 
-const SECTION_BG_SELECTORS = {
-    home: '#home',
-    about: '#about-me',
-    drawings: '#drawings',
-    personal: '#personal-work',
-    reel: '#reel',
-    contact: '#contact',
+    // true = muestra el aviso "Available for studio & freelance work"
+    openToWork: true,
+
+    // Deja un link vacío ('') para ocultarlo en la página.
+    links: {
+        instagram: 'https://www.instagram.com/avocado_catt/',
+        twitter: 'https://twitter.com/AvocadoCatt',
+        vimeo: 'https://vimeo.com/1186428886',
+        linkedin: '',   // ej: 'https://www.linkedin.com/in/tu-usuario/'
+        artstation: '', // ej: 'https://www.artstation.com/tu-usuario'
+        cv: '',         // ej: 'assets/CV-Ignacia-Vidal.pdf' (sube el PDF a esa carpeta)
+    },
 };
 
-function applySectionBackgroundsFromFileNames() {
-    function trimQuotes(s) {
-        return String(s || '')
-            .trim()
-            .replace(/^['"]|['"]$/g, '');
-    }
+// Categorías del filtro (el orden aquí = orden de los botones)
+const CATEGORIES = [
+    { id: 'all', label: 'All' },
+    { id: 'personal', label: 'Personal' },
+    { id: 'vis', label: 'Visual development' },
+    { id: 'char', label: 'Character design' },
+];
 
-    const root = document.documentElement;
-    let base = trimQuotes(getComputedStyle(root).getPropertyValue('--section-bg-assets-path'));
-    if (!base || base.toLowerCase() === 'none') base = 'assets/images/';
-    if (!base.endsWith('/')) base += '/';
+/*
+ * OBRAS DE LA GALERÍA (se muestran en este orden).
+ * Para agregar una obra nueva:
+ *   1. Copia la imagen a assets/images/ (ej: img61.png)
+ *   2. Ejecuta: python scripts/generate_thumbs.py
+ *   3. Agrega una línea aquí con su ancho (w) y alto (h) en píxeles,
+ *      su categoría (vis | char | personal) y un título opcional.
+ */
+const WORKS = [
+    // --- Personal ---
+    { file: 'img60.png', w: 5372, h: 2827, cat: 'personal', title: '' },
+    { file: 'img39.png', w: 2100, h: 1182, cat: 'personal', title: '' },
+    { file: 'img57.png', w: 1957, h: 1949, cat: 'personal', title: '' },
+    { file: 'img1.jpg', w: 1920, h: 2157, cat: 'personal', title: '' },
+    { file: 'img2.jpg', w: 1920, h: 2157, cat: 'personal', title: '' },
+    { file: 'img3.jpg', w: 665, h: 1031, cat: 'personal', title: '' },
+    { file: 'img4.jpg', w: 665, h: 1031, cat: 'personal', title: '' },
+    { file: 'img5.jpg', w: 1078, h: 1080, cat: 'personal', title: '' },
+    { file: 'img6.jpg', w: 1801, h: 1941, cat: 'personal', title: '' },
+    { file: 'img7.png', w: 698, h: 830, cat: 'personal', title: '' },
+    { file: 'img11.png', w: 798, h: 1040, cat: 'personal', title: '' },
+    { file: 'img14.png', w: 1920, h: 1080, cat: 'personal', title: '' },
+    { file: 'img24.png', w: 1472, h: 1676, cat: 'personal', title: '' },
+    { file: 'img26.png', w: 1920, h: 1080, cat: 'personal', title: '' },
+    { file: 'img28.png', w: 3295, h: 5091, cat: 'personal', title: '' },
+    // --- Visual development ---
+    { file: 'img10.png', w: 3295, h: 5091, cat: 'vis', title: 'Personal Battery — poster' },
+    { file: 'img9.png', w: 1920, h: 1080, cat: 'vis', title: '' },
+    { file: 'img46.png', w: 1920, h: 1080, cat: 'vis', title: '' },
+    { file: 'img45.png', w: 1920, h: 1080, cat: 'vis', title: '' },
+    { file: 'img12.png', w: 1920, h: 1080, cat: 'vis', title: '' },
+    { file: 'img16.png', w: 3411, h: 910, cat: 'vis', title: '' },
+    { file: 'img8.png', w: 1920, h: 1080, cat: 'vis', title: '' },
+    { file: 'img17.png', w: 1920, h: 1080, cat: 'vis', title: '' },
+    { file: 'img18.png', w: 1920, h: 1080, cat: 'vis', title: '' },
+    { file: 'img19.png', w: 1920, h: 1080, cat: 'vis', title: '' },
+    { file: 'img20.png', w: 1920, h: 1080, cat: 'vis', title: '' },
+    { file: 'img22.png', w: 1920, h: 1080, cat: 'vis', title: '' },
+    { file: 'img25.png', w: 1920, h: 1080, cat: 'vis', title: '' },
+    { file: 'img27.png', w: 3840, h: 1080, cat: 'vis', title: '' },
+    { file: 'img44.png', w: 1920, h: 1080, cat: 'vis', title: '' },
+    // --- Character design ---
+    { file: 'img56.png', w: 4554, h: 1080, cat: 'char', title: '' },
+    { file: 'img59.png', w: 4840, h: 4000, cat: 'char', title: '' },
+    { file: 'img58.png', w: 7183, h: 4000, cat: 'char', title: '' },
+    { file: 'img29.png', w: 11811, h: 6482, cat: 'char', title: '' },
+    { file: 'img30.png', w: 3840, h: 2160, cat: 'char', title: 'Carnage Project — character sheet' },
+    { file: 'img31.png', w: 3840, h: 2160, cat: 'char', title: 'Carnage Project — character sheet' },
+    { file: 'img32.png', w: 3840, h: 2160, cat: 'char', title: 'Carnage Project — character sheet' },
+    { file: 'img33.png', w: 3840, h: 2160, cat: 'char', title: 'Carnage Project — character sheet' },
+    { file: 'img34.png', w: 3840, h: 2160, cat: 'char', title: 'Carnage Project — character sheet' },
+    { file: 'img35.png', w: 3840, h: 2160, cat: 'char', title: 'Carnage Project — character sheet' },
+    { file: 'img36.png', w: 3840, h: 2160, cat: 'char', title: 'Carnage Project — character sheet' },
+    { file: 'img37.png', w: 3840, h: 2160, cat: 'char', title: 'Carnage Project — character sheet' },
+    { file: 'img38.png', w: 3840, h: 2160, cat: 'char', title: 'Carnage Project — character sheet' },
+    { file: 'img40.png', w: 4057, h: 2283, cat: 'char', title: '' },
+    { file: 'img41.png', w: 1920, h: 1080, cat: 'char', title: '' },
+    { file: 'img42.png', w: 1920, h: 1080, cat: 'char', title: '' },
+    { file: 'img43.png', w: 1920, h: 1080, cat: 'char', title: '' },
+    { file: 'img47.png', w: 1920, h: 1080, cat: 'char', title: '' },
+    { file: 'img48.png', w: 1920, h: 1080, cat: 'char', title: '' },
+    { file: 'img49.png', w: 1920, h: 1080, cat: 'char', title: '' },
+    { file: 'img50.png', w: 1920, h: 1080, cat: 'char', title: '' },
+    { file: 'img51.png', w: 1920, h: 1080, cat: 'char', title: '' },
+    { file: 'img52.png', w: 1920, h: 1080, cat: 'char', title: '' },
+    { file: 'img53.png', w: 1920, h: 1080, cat: 'char', title: '' },
+    { file: 'img54.png', w: 1920, h: 1080, cat: 'char', title: '' },
+    { file: 'img55.png', w: 1920, h: 1080, cat: 'char', title: '' },
+];
 
-    const ids = ['home', 'about', 'drawings', 'personal', 'reel', 'contact'];
-    const videoExt = /\.(webm|mp4|mov|m4v|avi)$/i;
+/* =========================================================
+   Desde aquí hacia abajo: lógica del sitio
+   ========================================================= */
+const $ = (sel, ctx = document) => ctx.querySelector(sel);
+const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    Object.keys(SECTION_BG_SELECTORS).forEach(function (id) {
-        var el = document.querySelector(SECTION_BG_SELECTORS[id]);
-        if (el) el.classList.remove('section--has-bg-media');
+const stemOf = (file) => file.replace(/\.[^.]+$/, '');
+const thumbSrc = (w) => `assets/images/thumbs/${stemOf(w.file)}.webp`;
+const largeSrc = (w) => `assets/images/large/${stemOf(w.file)}.webp`;
+const originalSrc = (w) => `assets/images/${w.file}`;
+const categoryLabel = (id) => (CATEGORIES.find((c) => c.id === id) || {}).label || '';
+const altText = (w) => `${w.title || categoryLabel(w.cat)} — artwork by Ignacia Vidal`;
+
+/* ---------- Links y datos de contacto desde SITE ---------- */
+(function applySiteConfig() {
+    $$('[data-link]').forEach((el) => {
+        const url = SITE.links[el.dataset.link];
+        const li = el.closest('li');
+        if (url) {
+            el.href = url;
+            el.hidden = false;
+            if (li) li.hidden = false;
+        } else {
+            el.hidden = true;
+            if (li) li.hidden = true;
+        }
     });
 
-    for (let i = 0; i < ids.length; i++) {
-        const id = ids[i];
-        const fileVar = `--section-${id}-bg-file`;
-        const urlVar = `--section-${id}-bg-url`;
-        const sectionEl = document.querySelector(SECTION_BG_SELECTORS[id]);
-        const raw = trimQuotes(getComputedStyle(root).getPropertyValue(fileVar));
-        const file = !raw || raw.toLowerCase() === 'none' ? '' : raw;
-        if (!file) {
-            root.style.setProperty(urlVar, 'none');
-            continue;
+    $$('[data-email]').forEach((el) => {
+        el.href = `mailto:${SITE.email}`;
+        const text = $('[data-email-text]', el);
+        if (text) text.textContent = SITE.email;
+        else if (!el.querySelector('span')) {
+            // Mantiene el ícono y reemplaza solo el texto
+            const last = el.lastChild;
+            if (last && last.nodeType === Node.TEXT_NODE) last.textContent = ` ${SITE.email} `;
         }
-        if (videoExt.test(file)) {
-            console.warn(
-                '[Paltacat] --section-' + id + '-bg-file: "' + file + '" es vídeo. ' +
-                'CSS no puede usar webm/mp4 como background-image. Usa png, jpg, gif, webp o svg.'
-            );
-            root.style.setProperty(urlVar, 'none');
-            continue;
-        }
-        const full = (base + file).replace(/\/{2,}/g, '/');
-        const pathEncoded = full
-            .split('/')
-            .filter(Boolean)
-            .map((seg) => encodeURIComponent(seg))
-            .join('/');
-        try {
-            const resolved = new URL(pathEncoded, window.location.href).href;
-            root.style.setProperty(urlVar, 'url("' + resolved.replace(/"/g, '\\"') + '")');
-            if (sectionEl) sectionEl.classList.add('section--has-bg-media');
-        } catch (e) {
-            root.style.setProperty(urlVar, 'none');
-            console.warn('[Paltacat] URL de fondo inválida:', pathEncoded, e);
-        }
+    });
+
+    $$('[data-open-to-work]').forEach((el) => {
+        el.hidden = !SITE.openToWork;
+    });
+})();
+
+/* ---------- Header: fondo al hacer scroll + link activo ---------- */
+const header = $('#site-header');
+const navLinks = $$('.nav a[href^="#"]');
+const navSections = navLinks
+    .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+    .filter(Boolean);
+
+function updateActiveNav() {
+    const line = window.scrollY + window.innerHeight * 0.4;
+    let current = null;
+    navSections.forEach((sec) => {
+        if (sec.getBoundingClientRect().top + window.scrollY <= line) current = sec;
+    });
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (atBottom) current = navSections[navSections.length - 1];
+    navLinks.forEach((a) => {
+        const active = !!current && a.getAttribute('href') === `#${current.id}`;
+        a.classList.toggle('is-active', active);
+        if (active) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+    });
+}
+
+let scrollTicking = false;
+function onScroll() {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(() => {
+        header.classList.toggle('is-scrolled', window.scrollY > 24);
+        updateActiveNav();
+        scrollTicking = false;
+    });
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('resize', onScroll);
+onScroll();
+
+/* ---------- Menú móvil ---------- */
+(function mobileMenu() {
+    const toggle = $('#menu-toggle');
+    const nav = $('#site-nav');
+    if (!toggle || !nav) return;
+    const iconOpen = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+    const iconClose = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+
+    function setOpen(open) {
+        nav.classList.toggle('is-open', open);
+        header.classList.toggle('menu-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        toggle.innerHTML = open ? iconClose : iconOpen;
     }
-}
 
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', applySectionBackgroundsFromFileNames);
-} else {
-    applySectionBackgroundsFromFileNames();
-}
-
-(function syncHomeVideoReducedMotion() {
-    const el = document.querySelector('.home .home-bg');
-    if (!el || el.tagName !== 'VIDEO') return;
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const apply = () => {
-        if (mq.matches) {
-            el.pause();
-            try {
-                el.currentTime = 0;
-            } catch (e) { /* ignore */ }
-        } else {
-            el.play().catch(() => { });
+    toggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
+    $$('a', nav).forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+            setOpen(false);
+            toggle.focus();
         }
+    });
+    document.addEventListener('click', (e) => {
+        if (nav.classList.contains('is-open') && !header.contains(e.target)) setOpen(false);
+    });
+})();
+
+/* ---------- Animación de aparición ---------- */
+const revealObserver =
+    'IntersectionObserver' in window
+        ? new IntersectionObserver(
+            (entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            },
+            { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+        )
+        : null;
+
+$$('.reveal').forEach((el) => {
+    if (revealObserver) revealObserver.observe(el);
+    else el.classList.add('is-visible');
+});
+
+/* ---------- Video del inicio (respeta "reducir movimiento") ---------- */
+(function heroVideo() {
+    const video = $('.hero-video');
+    if (!video) return;
+    const apply = () => {
+        if (reducedMotion.matches) video.pause();
+        else video.play().catch(() => { });
     };
-    mq.addEventListener('change', apply);
+    reducedMotion.addEventListener('change', apply);
     apply();
 })();
 
-function syncScrollUI() {
-    const hdr = document.querySelector('header.site-header');
-    if (hdr) {
-        hdr.classList.toggle('header--scrolled', window.scrollY > 32);
-    }
-    sections.forEach(sec => {
-        const top = window.scrollY;
-        const offset = sec.offsetTop - 150;
-        const height = sec.offsetHeight;
-        if (top >= offset && top < offset + height) {
-            sec.classList.add('show-animate');
-        } else {
-            sec.classList.remove('show-animate');
-        }
-    });
-}
+/* ---------- Galería ---------- */
+const gallery = {
+    el: $('#gallery'),
+    filtersEl: $('#filters'),
+    moreBtn: $('#load-more'),
+    filter: 'all',
+    shown: 0,
 
-window.onscroll = syncScrollUI;
-syncScrollUI();
+    pageSize() {
+        return window.innerWidth < 700 ? 8 : 12;
+    },
 
-const menu = document.querySelector('#menu-icon');
-const navlist = document.querySelector('.navlist');
-if (menu && navlist) {
-    menu.addEventListener('click', () => {
-        menu.classList.toggle('bx-x');
-        navlist.classList.toggle('open');
-    });
-    menu.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
+    items() {
+        return this.filter === 'all' ? WORKS : WORKS.filter((w) => w.cat === this.filter);
+    },
+
+    init() {
+        if (!this.el) return;
+        this.renderFilters();
+        this.reset();
+        this.moreBtn.addEventListener('click', () => this.append(this.pageSize()));
+        this.el.addEventListener('click', (e) => {
+            const tile = e.target.closest('.tile');
+            if (!tile) return;
             e.preventDefault();
-            menu.classList.toggle('bx-x');
-            navlist.classList.toggle('open');
-        }
-    });
-    navlist.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => {
-            navlist.classList.remove('open');
-            menu.classList.remove('bx-x');
+            lightbox.open(this.items(), Number(tile.dataset.index));
         });
+    },
+
+    renderFilters() {
+        this.filtersEl.innerHTML = '';
+        CATEGORIES.forEach((cat) => {
+            const count = cat.id === 'all' ? WORKS.length : WORKS.filter((w) => w.cat === cat.id).length;
+            if (!count) return;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'filter';
+            btn.dataset.filter = cat.id;
+            btn.setAttribute('aria-pressed', String(cat.id === this.filter));
+            btn.innerHTML = `${cat.label}<span class="count">${count}</span>`;
+            btn.addEventListener('click', () => {
+                if (this.filter === cat.id) return;
+                this.filter = cat.id;
+                $$('.filter', this.filtersEl).forEach((b) =>
+                    b.setAttribute('aria-pressed', String(b.dataset.filter === cat.id))
+                );
+                this.reset();
+            });
+            this.filtersEl.appendChild(btn);
+        });
+    },
+
+    reset() {
+        this.el.innerHTML = '';
+        this.shown = 0;
+        this.append(this.pageSize());
+    },
+
+    append(n) {
+        const items = this.items();
+        const end = Math.min(this.shown + n, items.length);
+        const frag = document.createDocumentFragment();
+        for (let i = this.shown; i < end; i++) {
+            frag.appendChild(this.tile(items[i], i, i - this.shown));
+        }
+        this.el.appendChild(frag);
+        this.shown = end;
+
+        const left = items.length - this.shown;
+        this.moreBtn.hidden = left <= 0;
+        this.moreBtn.textContent = `Show more (${left})`;
+    },
+
+    tile(work, index, order) {
+        const a = document.createElement('a');
+        a.className = 'tile';
+        a.href = largeSrc(work);
+        a.dataset.index = String(index);
+        a.style.setProperty('--r', (work.w / work.h).toFixed(4));
+        a.style.setProperty('--delay', `${Math.min(order, 11) * 40}ms`);
+        a.setAttribute('aria-label', `Open: ${work.title || categoryLabel(work.cat)}`);
+
+        const img = new Image();
+        img.src = thumbSrc(work);
+        img.alt = altText(work);
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.width = work.w;
+        img.height = work.h;
+        const done = () => img.classList.add('is-loaded');
+        if (img.complete) done();
+        img.addEventListener('load', done);
+        img.addEventListener('error', done);
+
+        const cap = document.createElement('span');
+        cap.className = 'tile-caption';
+        cap.innerHTML = `<small>${categoryLabel(work.cat)}</small>${work.title || 'View full size'}`;
+
+        a.append(img, cap);
+        return a;
+    },
+};
+
+/* ---------- Visor de imágenes (lightbox) ---------- */
+const lightbox = {
+    dialog: $('#lightbox'),
+    stage: $('#lb-stage'),
+    img: $('#lb-img'),
+    caption: $('#lb-caption'),
+    counter: $('#lb-counter'),
+    original: $('#lb-original'),
+    list: [],
+    index: 0,
+    token: 0,
+
+    init() {
+        if (!this.dialog) return;
+        $('#lb-close').addEventListener('click', () => this.close());
+        $('#lb-prev').addEventListener('click', () => this.go(-1));
+        $('#lb-next').addEventListener('click', () => this.go(1));
+        this.dialog.addEventListener('close', () => document.documentElement.classList.remove('lb-open'));
+        this.dialog.addEventListener('click', (e) => {
+            // Cerrar al hacer clic fuera de la imagen y de los controles
+            if (e.target === this.dialog || e.target === this.stage || e.target.classList.contains('lb-bottom')) {
+                this.close();
+            }
+        });
+        this.dialog.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') this.go(-1);
+            if (e.key === 'ArrowRight') this.go(1);
+        });
+
+        // Deslizar en pantallas táctiles
+        let x0 = null;
+        let y0 = null;
+        this.stage.addEventListener('touchstart', (e) => {
+            x0 = e.touches[0].clientX;
+            y0 = e.touches[0].clientY;
+        }, { passive: true });
+        this.stage.addEventListener('touchend', (e) => {
+            if (x0 === null) return;
+            const dx = e.changedTouches[0].clientX - x0;
+            const dy = e.changedTouches[0].clientY - y0;
+            if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) this.go(dx < 0 ? 1 : -1);
+            x0 = null;
+        });
+
+        window.addEventListener('resize', () => {
+            if (this.dialog.open) this.fit();
+        });
+    },
+
+    open(list, index) {
+        this.list = list;
+        document.documentElement.classList.add('lb-open');
+        if (!this.dialog.open) this.dialog.showModal();
+        this.show(index);
+    },
+
+    close() {
+        this.dialog.close();
+    },
+
+    go(step) {
+        if (!this.list.length) return;
+        this.show((this.index + step + this.list.length) % this.list.length);
+    },
+
+    fit() {
+        const work = this.list[this.index];
+        if (!work) return;
+        const box = this.stage.getBoundingClientRect();
+        const scale = Math.min(box.width / work.w, box.height / work.h, 1);
+        this.img.style.width = `${Math.floor(work.w * scale)}px`;
+        this.img.style.height = `${Math.floor(work.h * scale)}px`;
+    },
+
+    show(index) {
+        const work = this.list[index];
+        if (!work) return;
+        this.index = index;
+        const token = ++this.token;
+
+        // Muestra primero la miniatura (ya cargada) y luego cambia a la versión grande
+        this.img.src = thumbSrc(work);
+        this.img.alt = altText(work);
+        this.fit();
+
+        const full = new Image();
+        full.decoding = 'async';
+        full.onload = () => {
+            if (token === this.token) this.img.src = full.src;
+        };
+        full.src = largeSrc(work);
+
+        this.caption.innerHTML = `<small>${categoryLabel(work.cat)}</small>${work.title || ''}`;
+        this.counter.textContent = `${index + 1} / ${this.list.length}`;
+        this.original.href = originalSrc(work);
+
+        // Precarga las imágenes vecinas
+        [index + 1, index - 1].forEach((i) => {
+            const n = this.list[(i + this.list.length) % this.list.length];
+            if (n) new Image().src = largeSrc(n);
+        });
+    },
+};
+
+/* ---------- Copiar email ---------- */
+const toast = {
+    el: $('#toast'),
+    timer: 0,
+    show(msg) {
+        if (!this.el) return;
+        this.el.textContent = msg;
+        this.el.classList.add('is-visible');
+        clearTimeout(this.timer);
+        this.timer = setTimeout(() => this.el.classList.remove('is-visible'), 2200);
+    },
+};
+
+(function copyEmail() {
+    const btn = $('#copy-email');
+    if (!btn) return;
+    btn.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(SITE.email);
+            toast.show('Email copied to clipboard!');
+        } catch (e) {
+            window.prompt('Copy this email:', SITE.email);
+        }
     });
-}
+})();
 
-const currentPage = 1;
-const gallery = [ 'img10.png','img9.png', 'img46.png', 'img45.png','img12.png', 'img56.png','img16.png','img8.png', 'img17.png', 'img18.png','img59.png','img58.png', 'img19.png', 
-'img20.png', 'img22.png', 'img25.png', 'img27.png', 'img29.png', 'img30.png', 'img31.png', 'img32.png', 'img33.png', 'img34.png', 'img35.png', 'img36.png', 'img37.png',
- 'img38.png', 'img40.png', 'img41.png', 'img42.png', 'img43.png', 'img44.png', 'img47.png', 'img48.png', 'img49.png', 'img50.png', 'img51.png', 'img52.png', 'img53.png', 
-     'img54.png', 'img55.png'];
-window.onresize = () => {
-    displayGallery(1);
-}
-
-document.ontouchmove = (e) => {
-    touchscreen = true;
-    displayAnimations(1);
-}
-
-function displayGallery(pageNumber) {
-    /* Drawings */
-    const numberOfImagesPerPage = Math.floor(window.innerWidth / 400) * 2;
-    drawings = document.querySelectorAll('.drawings')[0];
-    div = drawings.querySelectorAll('.images')[0];
-    div.innerHTML = '';
-    for (let i = ((pageNumber - 1) * numberOfImagesPerPage); i < ((pageNumber - 1) * numberOfImagesPerPage) + numberOfImagesPerPage; i++) {
-        if (i >= gallery.length) break;
-        const a = document.createElement('a');
-        a.href = `assets/images/${gallery[i]}`;
-        a.setAttribute('data-lightbox', 'models');
-        a.classList.add('animate');
-        const img = document.createElement('img');
-        img.src = thumbSrcForGalleryFile(gallery[i]);
-        img.loading = 'lazy';
-        img.decoding = 'async';
-        img.alt = '';
-        a.appendChild(img);
-        div.appendChild(a);
-        img.onload = () => {
-            img.style.display = 'block';
-        }
-    }
-    /* Page Selector */
-    pageSelector = document.querySelectorAll('.page-selector')[0];
-    pageSelector.innerHTML = '';
-    for (let i = 1; i <= Math.ceil(gallery.length / numberOfImagesPerPage); i++) {
-        const a = document.createElement('a');
-        a.id = 'drawings-page-' + i;
-        a.innerHTML = i;
-        a.onclick = () => {
-            displayGallery(i);
-        }
-        pageSelector.appendChild(a);
-    }
-    document.getElementById('drawings-page-' + pageNumber).classList.add('active');
-}
-displayGallery(1);
-
-const personalWork = ['img60.png', 'img39.png', 'img57.png', 'img1.jpg', 'img2.jpg', 'img3.jpg', 'img4.jpg', 'img5.jpg', 'img6.jpg', 'img7.png', 'img11.png', 'img14.png', 'img24.png', 'img26.png', 
-'img28.png', ];
-function displayPersonalWork(pageNumber) {
-    /* Drawings */
-    const numberOfImagesPerPage = Math.floor(window.innerWidth / 400) * 2;
-    drawings = document.querySelectorAll('.personal-work')[0];
-    div = drawings.querySelectorAll('.images')[0];
-    div.innerHTML = '';
-    for (let i = ((pageNumber - 1) * numberOfImagesPerPage); i < ((pageNumber - 1) * numberOfImagesPerPage) + numberOfImagesPerPage; i++) {
-        if (i >= personalWork.length) break;
-        const a = document.createElement('a');
-        a.href = `assets/images/${personalWork[i]}`;
-        a.setAttribute('data-lightbox', 'models');
-        a.classList.add('animate');
-        const img = document.createElement('img');
-        img.src = thumbSrcForGalleryFile(personalWork[i]);
-        img.loading = 'lazy';
-        img.decoding = 'async';
-        img.alt = '';
-        a.appendChild(img);
-        div.appendChild(a);
-        img.onload = () => {
-            img.style.display = 'block';
-        }
-    }
-    /* Page Selector */
-    pageSelector = document.querySelectorAll('.page-selector')[1];
-    pageSelector.innerHTML = '';
-    for (let i = 1; i <= Math.ceil(personalWork.length / numberOfImagesPerPage); i++) {
-        const a = document.createElement('a');
-        a.id = 'personal-work-page-' + i;
-        a.innerHTML = i;
-        a.onclick = () => {
-            displayPersonalWork(i);
-        }
-        pageSelector.appendChild(a);
-    }
-    document.getElementById('personal-work-page-' + pageNumber).classList.add('active');
-}
-displayPersonalWork(1);
-
-
-
-
-// Por mientras no se usa esto
-function displayAnimations(pageNumber) {
-    /* gifs */
-    const numberOfAnimationsPerPage = Math.floor(window.innerWidth / 400) * 2;
-    animations = document.querySelectorAll('.animations')[0];
-    div = animations.querySelectorAll('.images')[0];
-    div.innerHTML = '';
-    for (let i = ((pageNumber - 1) * numberOfAnimationsPerPage); i < ((pageNumber - 1) * numberOfAnimationsPerPage) + numberOfAnimationsPerPage; i++) {
-        if (i >= gifs.length) break;
-        const img = document.createElement('video');
-        img.src = `assets/images/${gifs[i]}`;
-       // img.type = 'video/webm';
-        img.classList.add('animate');
-        // Potrait mode
-        if (touchscreen) {
-            img.controls = true;
-        }
-        else {
-            img.onmouseover = () => {
-                img.play();
-                img.controls = true;
-            }
-            img.onmouseout = () => {
-                img.currentTime = 0;
-                img.pause();
-                img.controls = false;
-            }
-        }
-        div.appendChild(img);
-
-    }
-    /* Page Selector */
-    pageSelector = document.querySelectorAll('.page-selector')[1];
-    pageSelector.innerHTML = '';
-    for (let i = 1; i <= Math.ceil(gifs.length / numberOfAnimationsPerPage); i++) {
-        const a = document.createElement('a');
-        a.id = 'animations-page-' + i;
-        a.innerHTML = i;
-        a.onclick = () => {
-            displayAnimations(i);
-        }
-        pageSelector.appendChild(a);
-    }
-    document.getElementById('animations-page-' + pageNumber).classList.add('active');
-}
-//displayAnimations(1);
-
-(function setFooterYear() {
-    const el = document.getElementById('footer-year');
+/* ---------- Año del footer ---------- */
+(function footerYear() {
+    const el = $('#footer-year');
     if (el) el.textContent = String(new Date().getFullYear());
 })();
+
+gallery.init();
+lightbox.init();

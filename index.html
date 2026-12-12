@@ -4,159 +4,308 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Paltacat — Ignacia Vidal</title>
+    <title>Ignacia Vidal (Paltacat) — Character Designer, Concept Artist &amp; 2D Animator</title>
     <meta name="description"
-        content="Portfolio of Ignacia Vidal (Paltacat): digital animation, concept art, character design, and 2D animation.">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+        content="Portfolio of Ignacia Vidal (Paltacat): character design, concept art, visual development and 2D / cutout animation. Open to studio and freelance work.">
+    <meta name="author" content="Ignacia Vidal">
+    <meta name="theme-color" content="#0b0b0c">
+    <link rel="canonical" href="https://paltacat.github.io/">
+
+    <!-- Vista previa al compartir el link (LinkedIn, WhatsApp, X, Discord...) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Paltacat — Ignacia Vidal">
+    <meta property="og:title" content="Ignacia Vidal — Character Designer, Concept Artist & 2D Animator">
+    <meta property="og:description"
+        content="Character design, concept art, visual development and 2D / cutout animation. See the reel and portfolio.">
+    <meta property="og:url" content="https://paltacat.github.io/">
+    <meta property="og:image" content="https://paltacat.github.io/assets/images/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Ignacia Vidal — portfolio. Avocado cat drawing on a tablet.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@AvocadoCatt">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/images/icon-192.png">
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+
+    <link rel="preload" href="assets/fonts/Rubik-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="assets/video/hero-poster.jpg" as="image">
     <link rel="stylesheet" href="css/style.css">
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css">
-    <link rel="stylesheet" href="css/lightbox.css">
-    <link rel="stylesheet" href="https://unpkg.com/transition-style">
+    <script>document.documentElement.classList.add('js');</script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ignacia Vidal",
+        "alternateName": "Paltacat",
+        "url": "https://paltacat.github.io/",
+        "image": "https://paltacat.github.io/assets/images/og-image.jpg",
+        "jobTitle": "Character Designer, Concept Artist & 2D Animator",
+        "knowsAbout": ["Character design", "Concept art", "Visual development", "Layout", "Art direction", "Clean-up", "2D animation", "Cutout animation"],
+        "sameAs": [
+            "https://www.instagram.com/avocado_catt/",
+            "https://twitter.com/AvocadoCatt",
+            "https://vimeo.com/1186428886"
+        ]
+    }
+    </script>
 </head>
 
 <body>
+    <a class="skip-link" href="#work">Skip to portfolio</a>
+
     <header class="site-header" id="site-header">
-        <a href="#home" class="logo">
-            <img src="assets/images/logo.jpg" class="logo-img" width="80" height="80" alt="Paltacat"
-                fetchpriority="high" decoding="async">
-        </a>
-        <ul class="navlist">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about-me">About</a></li>
-            <li><a href="#drawings">Concept Art</a></li>
-            <li><a href="#personal-work">Personal Work</a></li>
-            <li><a href="#reel">Reel</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-        <div class="bx bx-menu" id="menu-icon" aria-label="Open menu" role="button" tabindex="0"></div>
+        <div class="container header-bar">
+            <a href="#top" class="brand" aria-label="Ignacia Vidal — back to top">
+                <img src="assets/images/logo-160.webp" width="80" height="80" alt="" decoding="async">
+                <span class="brand-name">Ignacia Vidal<small>Paltacat</small></span>
+            </a>
+
+            <nav class="nav" id="site-nav" aria-label="Main">
+                <a href="#reel">Reel</a>
+                <a href="#work">Work</a>
+                <a href="#about">About</a>
+                <a href="#contact" class="nav-cta">Contact</a>
+            </nav>
+
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"
+                aria-label="Open menu">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+            </button>
+        </div>
     </header>
 
-    <main>
-        <div transition-style="">
-            <section class="home show-animate" id="home">
-                <div class="home-scrim" aria-hidden="true"></div>
-                <video class="home-bg" autoplay muted loop playsinline aria-hidden="true" width="1920" height="1080">
-                    <source src="assets/images/gif2.webm" type="video/webm">
-                    <img src="assets/images/gif2.gif" alt="">
+    <main id="top">
+        <!-- ============ HERO ============ -->
+        <section class="hero" id="home">
+            <div class="hero-bg">
+                <video class="hero-video" autoplay muted loop playsinline preload="auto"
+                    poster="assets/video/hero-poster.jpg" width="1280" height="720" aria-hidden="true">
+                    <source src="assets/video/hero.webm" type="video/webm">
+                    <source src="assets/video/hero.mp4" type="video/mp4">
                 </video>
-                <div id="home-text">
-                    <p class="home-kicker animate">Digital animation &amp; visual development</p>
-                    <h1 class="animate">Ignacia Vidal</h1>
-                    <p class="animate">Concept art, character design, layout, and 2D / cutout animation — selected work
-                        below.</p>
-                    <nav class="home-actions animate" aria-label="Jump to portfolio sections">
-                        <a href="#home" class="home-action">Home</a>
-                        <a href="#about-me" class="home-action">About</a>
-                        <a href="#drawings" class="home-action">Concept Art</a>
-                        <a href="#personal-work" class="home-action">Personal Work</a>
-                        <a href="#reel" class="home-action">Reel</a>
-                        <a href="#contact" class="home-action">Contact</a>
-                    </nav>
-                </div>
-            </section>
-        </div>
+            </div>
 
-        <section class="about-me show-animate" id="about-me">
-            <div class="about-shell site-container">
-                <div class="about-columns">
-                    <div class="about-copy">
-                        <header class="section-head about-head">
-                            <p class="section-kicker animate">About</p>
-                            <h2 class="section-title animate">Background</h2>
-                            <p class="section-lead animate">Art direction and craft across short films, teasers, and series
-                                development.</p>
-                        </header>
-                        <div class="about-text-block">
-                            <p class="animate" id="about-me-text-content">
-                                I'm Ignacia Vidal, also known as <strong>Paltacat</strong>. I hold a degree in Digital Animation
-                                and have worked on short films and series teasers as art director, layout artist, character
-                                designer, clean-up artist, concept artist, and 2D / cutout animator.
-                                <br><br>
-                                This portfolio is a sample of that work — thank you for visiting.
-                            </p>
+            <div class="container hero-copy">
+                <h1 class="reveal">Ignacia Vidal</h1>
+                <p class="hero-role reveal" style="--d: 100ms">Character&nbsp;design · Concept&nbsp;art · 2D&nbsp;animation</p>
+                <div class="hero-cta reveal" style="--d: 200ms">
+                    <a class="btn btn-primary" href="#reel">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+                        Watch reel
+                    </a>
+                    <a class="btn btn-ghost" href="#work">View work</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ REEL ============ -->
+        <section class="section reel" id="reel">
+            <div class="container">
+                <div class="section-head section-head--row">
+                    <div>
+                        <p class="eyebrow reveal">01 — Motion</p>
+                        <h2 class="section-title reveal" style="--d: 80ms">Animation Reel</h2>
+                        <p class="lead reveal" style="--d: 160ms">A curated reel of my recent animation and motion work.
+                        </p>
+                    </div>
+                    <a class="text-link reveal" href="https://vimeo.com/1186428886" target="_blank" rel="noopener">
+                        Open on Vimeo
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+                    </a>
+                </div>
+
+                <div class="reel-frame reveal" style="--d: 120ms">
+                    <iframe
+                        src="https://player.vimeo.com/video/1186428886?badge=0&amp;autopause=0&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0"
+                        allow="autoplay; fullscreen; picture-in-picture" allowfullscreen
+                        title="Animation reel — Ignacia Vidal (2026)" loading="lazy"></iframe>
+                </div>
+
+                <ul class="chips reveal" aria-label="Roles">
+                    <li>Art direction</li>
+                    <li>Layout</li>
+                    <li>Character design</li>
+                    <li>Concept art</li>
+                    <li>Clean-up</li>
+                    <li>2D / cutout animation</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ============ WORK ============ -->
+        <section class="section work" id="work">
+            <div class="container">
+                <div class="section-head section-head--row">
+                    <div>
+                        <p class="eyebrow reveal">02 — Portfolio</p>
+                        <h2 class="section-title reveal" style="--d: 80ms">Selected Work</h2>
+                        <p class="lead reveal" style="--d: 160ms">Personal pieces, visual development and character
+                            design. Click any image to see it full size.</p>
+                    </div>
+                    <div class="filters reveal" id="filters" role="group" aria-label="Filter portfolio"></div>
+                </div>
+
+                <div class="gallery" id="gallery" aria-live="polite"></div>
+                <noscript>
+                    <p class="lead">Enable JavaScript to browse the gallery.</p>
+                </noscript>
+
+                <div class="gallery-more">
+                    <button class="btn btn-ghost" id="load-more" type="button" hidden>Show more</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ ABOUT ============ -->
+        <section class="section about" id="about">
+            <div class="container about-grid">
+                <div class="about-media reveal">
+                    <picture>
+                        <source srcset="assets/images/about-me-still.webp" type="image/webp"
+                            media="(prefers-reduced-motion: reduce)">
+                        <source srcset="assets/images/about-me.webp" type="image/webp">
+                        <img src="assets/images/about-me.gif" width="900" height="648" loading="lazy" decoding="async"
+                            alt="Paltacat, an avocado cat character animated by Ignacia Vidal">
+                    </picture>
+                </div>
+
+                <div class="about-copy">
+                    <p class="eyebrow reveal">03 — About</p>
+                    <h2 class="section-title reveal" style="--d: 80ms">Hi! I'm Ignacia,<br><span>aka Paltacat.</span></h2>
+                    <p class="about-text reveal" style="--d: 160ms">
+                        I hold a degree in Digital Animation and have worked on short films and series teasers as
+                        <strong>art director</strong>, <strong>layout artist</strong>, <strong>character
+                            designer</strong>, <strong>clean-up artist</strong>, <strong>concept artist</strong> and
+                        <strong>2D / cutout animator</strong>.
+                    </p>
+                    <p class="about-text reveal" style="--d: 220ms">
+                        I love designing expressive characters and bringing them to life — this site is a sample of
+                        that work. Thanks for stopping by!
+                    </p>
+
+                    <dl class="facts reveal" style="--d: 280ms">
+                        <div>
+                            <dt>Education</dt>
+                            <dd>Degree in Digital Animation</dd>
                         </div>
-                    </div>
-                    <div class="about-visual">
-                        <img src="assets/images/about-me.gif" class="animate about-me-media" id="about-me-gif"
-                            width="1500" height="1080" loading="lazy" decoding="async"
-                            alt="Illustration and animation by Ignacia Vidal">
+                        <div>
+                            <dt>Experience</dt>
+                            <dd>Short films &amp; series teasers</dd>
+                        </div>
+                        <div>
+                            <dt>Focus</dt>
+                            <dd>Character design &amp; visual development</dd>
+                        </div>
+                    </dl>
+
+                    <div class="about-cta reveal" style="--d: 340ms">
+                        <a class="btn btn-primary" href="#contact">Let's work together</a>
+                        <a class="btn btn-ghost" href="#" data-link="cv" target="_blank" rel="noopener" hidden>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" /></svg>
+                            Download CV
+                        </a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="drawings show-animate" id="drawings">
-            <header class="section-head site-container">
-                <p class="section-kicker animate">Portfolio</p>
-                <h2 class="section-title animate">Concept Art</h2>
-                <p class="section-lead animate">Environment, character, and production concepts — click an image to view
-                    full size.</p>
-            </header>
-            <div class="images" id="drawings-container"></div>
-            <div class="page-selector" id="page-selector-drawings"></div>
-        </section>
+        <!-- ============ CONTACT ============ -->
+        <section class="section contact" id="contact">
+            <div class="container">
+                <div class="contact-inner reveal">
+                    <p class="status-pill" data-open-to-work>
+                        <span class="dot" aria-hidden="true"></span>
+                        Available for work
+                    </p>
+                    <h2 class="section-title">Contact</h2>
+                    <p class="lead">For work, commissions or collaborations, email me:</p>
 
-        <section class="personal-work show-animate" id="personal-work">
-            <header class="section-head site-container">
-                <p class="section-kicker animate">Personal</p>
-                <h2 class="section-title animate">Personal Work</h2>
-                <p class="section-lead animate">Independent studies, sketches, and experiments outside client projects.</p>
-            </header>
-            <div class="images" id="personal-work-container"></div>
-            <div class="page-selector" id="page-selector-personal-work"></div>
-        </section>
-
-        <section class="reel show-animate" id="reel">
-            <header class="section-head site-container">
-                <p class="section-kicker animate">Motion</p>
-                <h2 class="section-title animate">Animation Reel</h2>
-                <p class="section-lead animate">A curated reel of recent animation and motion work.</p>
-            </header>
-            <div class="vimeo animate">
-                <iframe
-                    src="https://player.vimeo.com/video/1186428886?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
-                    allow="autoplay; fullscreen; picture-in-picture"
-                    title="Portfolio reel — Ignacia Vidal (2026)" loading="lazy">
-                </iframe>
-            </div>
-        </section>
-
-        <section class="contact show-animate" id="contact">
-            <div class="contact-card">
-                <header class="section-head">
-                    <p class="section-kicker animate">Collaboration</p>
-                    <h2 class="section-title animate">Contact</h2>
-                    <p class="section-lead animate">For commissions, collaborations, or general inquiries, reach out
-                        by email.</p>
-                </header>
-                <div class="animate line">
-                    <a href="mailto:paltacat@gmail.com" class="animate email">paltacat@gmail.com</a>
-                </div>
-                <div class="social-wrap animate">
-                    <p class="social-label">Social</p>
-                    <div class="social-icons">
-                        <a href="https://www.instagram.com/avocado_catt/" class="ri-instagram-fill animate social-icons"
-                            aria-label="Instagram"></a>
-                        <a href="https://twitter.com/AvocadoCatt" class="ri-twitter-x-fill animate social-icons"
-                            aria-label="Twitter / X"></a>
+                    <div class="email-row">
+                        <a class="btn btn-primary btn-lg" href="mailto:paltacat@gmail.com" data-email>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z" /><path d="m4 7 8 6 8-6" /></svg>
+                            <span data-email-text>paltacat@gmail.com</span>
+                        </a>
+                        <button class="icon-btn icon-btn-lg" type="button" id="copy-email" aria-label="Copy email"
+                            title="Copy email">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" /></svg>
+                        </button>
                     </div>
+
+                    <ul class="socials" aria-label="Social profiles">
+                        <li>
+                            <a href="https://www.instagram.com/avocado_catt/" data-link="instagram" target="_blank" rel="noopener" aria-label="Instagram">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5" /><circle cx="12" cy="12" r="3.6" /><circle cx="16.8" cy="7.2" r=".6" class="fill" /></svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://twitter.com/AvocadoCatt" data-link="twitter" target="_blank" rel="noopener" aria-label="X / Twitter">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93zm-1.29 19.5h2.04L6.49 3.24H4.3z" /></svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://vimeo.com/1186428886" data-link="vimeo" target="_blank" rel="noopener" aria-label="Vimeo">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M23.98 6.42c-.1 2.34-1.74 5.54-4.9 9.6-3.26 4.25-6.02 6.37-8.29 6.37-1.4 0-2.58-1.29-3.55-3.88l-1.92-7.11c-.72-2.59-1.49-3.88-2.31-3.88-.18 0-.81.38-1.88 1.13L0 7.21c1.18-1.04 2.35-2.08 3.5-3.13 1.58-1.37 2.77-2.08 3.56-2.16 1.86-.18 3.01 1.1 3.44 3.84.47 2.95.79 4.79.97 5.51.54 2.45 1.13 3.67 1.78 3.67.5 0 1.25-.8 2.26-2.38 1-1.59 1.54-2.8 1.61-3.63.15-1.37-.4-2.06-1.61-2.06-.57 0-1.17.13-1.78.39 1.19-3.87 3.43-5.76 6.76-5.64 2.47.06 3.63 1.67 3.49 4.8z" /></svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.linkedin.com/" data-link="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn" hidden>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5h3V19H5zM6.5 5.2a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zM10.5 9.5h2.9v1.3c.4-.8 1.4-1.5 2.9-1.5 3 0 3.6 2 3.6 4.5V19h-3v-4.6c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4V19h-3z" class="fill" /></svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.artstation.com/" data-link="artstation" target="_blank" rel="noopener" aria-label="ArtStation" hidden>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M0 17.72l2.03 3.51a2.42 2.42 0 0 0 2.16 1.33h13.46l-2.8-4.84zm24 .03c0-.49-.14-.94-.39-1.32L15.73 2.73a2.42 2.42 0 0 0-2.14-1.29H9.42L21.6 22.54l1.92-3.33c.38-.63.48-.92.48-1.46zm-11.13-3.46L7.43 4.86l-5.45 9.43z" /></svg>
+                            </a>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </section>
     </main>
 
     <footer class="site-footer">
-        <p>© <span id="footer-year">2026</span> Ignacia Vidal · Paltacat</p>
+        <div class="container footer-bar">
+            <p>© <span id="footer-year">2026</span> Ignacia Vidal · Paltacat. All artwork by Ignacia Vidal.</p>
+            <a href="#top" class="text-link">Back to top
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" /></svg>
+            </a>
+        </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
-        crossorigin="anonymous"></script>
-    <script src="https://player.vimeo.com/api/player.js"></script>
-    <script src="js/script.js"></script>
-    <script src="js/lightbox-plus-jquery.js"></script>
+    <!-- ============ VISOR DE IMÁGENES ============ -->
+    <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+        <div class="lb-top">
+            <p class="lb-counter" id="lb-counter"></p>
+            <div class="lb-actions">
+                <a class="lb-original" id="lb-original" href="#" target="_blank" rel="noopener">
+                    Full resolution
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+                </a>
+                <button class="icon-btn" type="button" id="lb-close" aria-label="Close viewer">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+                </button>
+            </div>
+        </div>
+        <div class="lb-stage" id="lb-stage">
+            <img id="lb-img" alt="">
+            <button class="icon-btn lb-nav lb-prev" type="button" id="lb-prev" aria-label="Previous image">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
+            </button>
+            <button class="icon-btn lb-nav lb-next" type="button" id="lb-next" aria-label="Next image">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+            </button>
+        </div>
+        <div class="lb-bottom">
+            <p class="lb-caption" id="lb-caption"></p>
+        </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/script.js" defer></script>
 </body>
 
 </html>
